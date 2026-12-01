@@ -6,7 +6,8 @@ on:
 
 concurrency:
   group: release-${{ github.ref }}
-  cancel-in-progress: true
+  # Publishing must finish even when another run for this tag is queued.
+  cancel-in-progress: false
 
 permissions:
   contents: write
